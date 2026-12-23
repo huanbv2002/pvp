@@ -1,0 +1,185 @@
+[
+  {
+    "name": "Combo P → P",
+    "gap": 16,
+    "hits": 2,
+    "max": 2,
+    "damage": 19,
+    "drive": 0,
+    "firstRestartTick": null,
+    "result": "PASS"
+  },
+  {
+    "name": "Combo P → K",
+    "gap": 9,
+    "hits": 2,
+    "max": 2,
+    "damage": 22,
+    "drive": 0,
+    "firstRestartTick": null,
+    "result": "PASS"
+  },
+  {
+    "name": "ANI · 4+P → P → P",
+    "gap": 12,
+    "hits": 3,
+    "max": 2,
+    "damage": 36,
+    "drive": 0,
+    "firstRestartTick": 79,
+    "result": "FAIL · đứt chuỗi"
+  },
+  {
+    "name": "Thú · Combo P → P",
+    "gap": 16,
+    "hits": 2,
+    "max": 2,
+    "damage": 19,
+    "drive": 0,
+    "firstRestartTick": null,
+    "result": "PASS"
+  },
+  {
+    "name": "Thú · Combo P → K",
+    "gap": 9,
+    "hits": 2,
+    "max": 2,
+    "damage": 22,
+    "drive": 0,
+    "firstRestartTick": null,
+    "result": "PASS"
+  },
+  {
+    "name": "Yugo 1 · Người · giữ chéo",
+    "gap": [
+      3,
+      22,
+      22
+    ],
+    "hits": 4,
+    "max": 3,
+    "damage": 41,
+    "drive": 0,
+    "firstRestartTick": 70,
+    "result": "FAIL · đứt chuỗi"
+  },
+  {
+    "name": "Yugo 2 · Người · lặp một lần",
+    "gap": [
+      3,
+      22,
+      22,
+      22,
+      22,
+      22
+    ],
+    "hits": 9,
+    "max": 3,
+    "damage": 105,
+    "drive": 0,
+    "firstRestartTick": 65,
+    "result": "FAIL · đứt chuỗi"
+  },
+  {
+    "name": "Yugo 3 · Thú",
+    "gap": [
+      84,
+      12,
+      12,
+      12,
+      35,
+      12,
+      12,
+      12,
+      35,
+      12
+    ],
+    "hits": 8,
+    "max": 2,
+    "damage": 119,
+    "drive": 0,
+    "firstRestartTick": 211,
+    "result": "FAIL · đứt chuỗi"
+  },
+  {
+    "name": "Yugo 4 · Thú · giữ chéo, giữ P cuối chuỗi",
+    "gap": [
+      3,
+      27,
+      16,
+      16,
+      32,
+      16,
+      32,
+      16,
+      33,
+      16
+    ],
+    "hits": 11,
+    "max": 2,
+    "damage": 137,
+    "drive": 0,
+    "firstRestartTick": 155,
+    "result": "FAIL · đứt chuỗi"
+  },
+  {
+    "name": "Yugo 5 · Thú + Drive",
+    "gap": [
+      12,
+      12,
+      29,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12
+    ],
+    "hits": 6,
+    "max": 2,
+    "damage": 133,
+    "drive": 1,
+    "firstRestartTick": 145,
+    "result": "FAIL · đứt chuỗi"
+  },
+  {
+    "name": "Yugo 6 · Thú + 2 Drive",
+    "gap": [
+      3,
+      16,
+      16,
+      3,
+      32,
+      16,
+      16,
+      16,
+      16
+    ],
+    "hits": 3,
+    "max": 2,
+    "damage": 86,
+    "drive": 1,
+    "firstRestartTick": 170,
+    "result": "FAIL · đứt chuỗi"
+  },
+  {
+    "name": "Hất tung",
+    "gap": 1,
+    "hits": 1,
+    "max": 1,
+    "damage": 20,
+    "drive": 0,
+    "firstRestartTick": null,
+    "result": "PASS"
+  },
+  {
+    "name": "Beast Drive",
+    "gap": 1,
+    "hits": 1,
+    "max": 1,
+    "damage": 44,
+    "drive": 1,
+    "firstRestartTick": null,
+    "result": "PASS"
+  }
+]

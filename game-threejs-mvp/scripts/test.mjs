@@ -35,7 +35,7 @@ const [yh,yb,ah,ab,stage]=await Promise.all(['characters/YUG_1P_human.glb','char
   'characters/ALI_1P_human.glb','characters/ALI_1P_beast.glb','stages/ST0.glb'].map(load));
 assert(stage.scene.children.length);
 const scene=new THREE.Scene(),views=[new FighterView(scene,yh,yb),new FighterView(scene,ah,ab)];
-const trig=new Trig(tables.get('math.sin'));
+const trig=new Trig(tables.get('math.sin'),tables.get('math.rsqrt'),tables.get('math.atan'),tables.get('math.sqrt'));
 const fs=[new Fighter(0),new Fighter(1)];fs.forEach((f,i)=>f.attach(data[i],trig));
 function tick(){
   fs.forEach((f,i)=>{f.advance({landed:f.y===0,full:true,gauge:f.gauge,otherData:data[1-i],opponentVM:fs[1-i].vm,random});views[i].update(f,1/60);});
@@ -46,7 +46,7 @@ for(const move of ['punch','kick']){
   let hit=false;
   for(let t=0;t<60;t++){
     tick();const h=resolveHit(fs[0],fs[1],views[0],views[1]);
-    if(h){applyHit(h);hit=true;break;}
+    if(h){applyHit(h);fs[1].healthTick();hit=true;break;}
   }
   assert(hit&&fs[1].hp<fs[1].maxHp,move+' did not hit');
 }

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {FightCamera} from './camera.js';
+import {readSkeleton,localPose} from './skeleton.js';
 
 const loader=new GLTFLoader();
 export class FighterView {
@@ -13,6 +14,7 @@ export class FighterView {
       });
       this.root.add(gltf.scene);
     }
+    this.skeletons=[];
     this.mixers=this.forms.map(g=>new THREE.AnimationMixer(g.scene));
     this.bones=this.forms.map(g=>{
       const map=new Map();
@@ -37,6 +39,19 @@ export class FighterView {
       this.form=form;this.state='';this.action=null;this.clipRef=null;
       this.forms.forEach((g,i)=>g.scene.visible=i===form);
     }
+    if(f.vm?.poseSet&&f.trig){
+      if(!this.skeletons[form])this.skeletons[form]=readSkeleton(f.data,form);
+      for(const {n,m,o} of localPose(f.vm,this.skeletons[form],f.trig,f.headYaw,f.headPitch)){
+        const node=this.boneIndex(n);if(!node)continue;
+        // Rust to_gltf: D * M * D, D = diag(1,-1,-1).
+        const d=[1,-1,-1],q=(i,j)=>m[i][j]*d[i]*d[j]/4096;
+        const mat=new THREE.Matrix4().set(q(0,0),q(0,1),q(0,2),0,
+          q(1,0),q(1,1),q(1,2),0,q(2,0),q(2,1),q(2,2),0,0,0,0,1);
+        node.quaternion.setFromRotationMatrix(mat).normalize();
+        node.position.set(o[0]/300,-o[1]/300,-o[2]/300);
+        const scale=f.vm.nodeScale?.get(n);if(scale)node.scale.set(...scale);else node.scale.set(1,1,1);
+      }
+    }else{
     const ref=f.vm?.clip;
     if(ref && ref!==this.clipRef){
       const clip=this.clips[form].get(ref.name);
@@ -58,7 +73,8 @@ export class FighterView {
       this.action.time=Math.min(this.action.getClip().duration,f.vm.elapsed);
       this.mixers[form].update(0);
     }else this.mixers[form].update(dt);
-    this.root.position.set(f.x,f.y+f.rootY,0);
+    }
+    this.root.position.set(f.x,f.y+f.rootY,f.z||0);
     // The exported models face +Z in their rest pose.
     this.root.rotation.y=f.yaw*Math.PI/2048;
     this.root.updateMatrixWorld(true);

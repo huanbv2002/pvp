@@ -47,7 +47,7 @@ export class Commands {
   tick(pad,f,other){
     this.pad.tick(pad);
     for(const key of ['generic','attack','cancel']){
-      const c=this[key];if(c&&--c.life<=0)this[key]=null;
+      const c=this[key];if(c&&c.life!==0&&!(key==='attack'&&(c.flags&0x8000))&&--c.life===0)this[key]=null;
     }
     const flags=f.vm.flags[1],attack=(flags|0)<0;
     if(!attack&&this.chainPos!==this.chainMoves.length){this.chainPos=0;this.chainMoves=[];this.chainWait=[];this.chainSel=-1;}

@@ -1,6 +1,8 @@
 import {createScene} from './scene.js';
 import {Fighter} from './fighter.js';
-import {resolveHit,applyHit,constrain,readRing,comboFlags} from './combat.js';
+import {resolveThrows} from './throws.js';
+import {measurePair} from './measure.js';
+import {resolveHit,applyHit,constrain,readRing,comboFlags,selectTrades} from './combat.js';
 import {Input} from './input.js';
 import {SimpleAI} from './ai.js';
 import {GameAudio} from './audio.js';
@@ -16,7 +18,7 @@ let aiMode=true,timer=99*60,ticks=0,finished='',combo=0,comboTTL=0;
 let world,audio,hud,ring,debug,accumulator=0,last=0,metricTime=0,renderCount=0;
 let randomIndex=0,randomBytes;
 function reset(){
-  fighters.forEach(f=>f.reset());ai.reset();input.clear();
+  fighters.forEach(f=>f.reset());ring?.wallState?.reset(0,1);ai.reset();input.clear();
   timer=99*60;ticks=0;finished='';combo=0;comboTTL=0;accumulator=0;randomIndex=0;
   if(world)advance();
 }
@@ -50,12 +52,14 @@ function tick(){
   if(finished){if(fighters.some(f=>f.hp===0))advance();return;}
   ticks++;
   const controls=[input.read(0,!aiMode),aiMode?ai.read(fighters[1],fighters[0],ticks):input.read(1,true)];
-  fighters.forEach((f,i)=>f.step(controls[i],fighters[1-i]));
+  fighters.forEach((f,i)=>f.readInput(controls[i],fighters[1-i]));
+  resolveThrows(fighters);
+  fighters.forEach((f,i)=>f.decide(controls[i],fighters[1-i],ring));
   advance();
-  const hits=[
+  const hits=selectTrades([
     resolveHit(fighters[0],fighters[1],world.views[0],world.views[1]),
     resolveHit(fighters[1],fighters[0],world.views[1],world.views[0])
-  ].filter(Boolean);
+  ]);
   for(const h of hits){
     applyHit(h);
     if(!h.blocked)h.att.comboHits++;
@@ -63,6 +67,7 @@ function tick(){
   comboFlags(fighters);
   constrain(fighters,ring,world.views);
   fighters.forEach((f,i)=>world.views[i].update(f,0));
+  measurePair(fighters,world.views);
   fighters.forEach(f=>{f.comboHits=f.comboCount;});
   timer=Math.max(0,timer-1);
   if(fighters.some(f=>f.hp===0)||timer===0)
@@ -81,7 +86,7 @@ function frame(ms){
 }
 try{
   const data=await loadOriginal();randomBytes=data.tables.get('math.random_bytes').bytes;
-  const trig=new Trig(data.tables.get('math.sin'));
+  const trig=new Trig(data.tables.get('math.sin'),data.tables.get('math.rsqrt'),data.tables.get('math.atan'),data.tables.get('math.sqrt'));
   fighters.forEach((f,i)=>f.attach(data.fighters[i],trig));
   ring=readRing(data.tables);audio=new GameAudio(data.index);
   hud=new OriginalHud(document.getElementById('originalHud'),data.tables);

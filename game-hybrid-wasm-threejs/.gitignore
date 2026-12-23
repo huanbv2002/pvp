@@ -1,0 +1,5 @@
+core/target/
+*.log
+browser-smoke.png
+__pycache__/
+server/game.db*

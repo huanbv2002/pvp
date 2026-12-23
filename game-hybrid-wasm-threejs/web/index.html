@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BR2 Hybrid</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css?v=lab4">
+<script type="importmap">{"imports":{"three":"/vendor/three.module.js","three/addons/":"/vendor/addons/"}}</script></head>
+<body><main><div id="view"></div><canvas id="hud"></canvas><div id="notice">Dang tai du lieu...</div></main>
+<section><select id="p1"></select><select id="p2"></select><select id="stage"></select>
+<button id="mode">AI</button><button id="reset">Reset / Rematch</button><button id="sound">Audio</button><button id="f1">F1 · Hitbox</button><button id="f2">F2 · HP</button><button id="f3">F3 · Thử combo</button></section>
+<section id="lab" hidden>
+<strong>Auto-Combo Test · P1</strong> <button id="closeLab">Đóng F3</button>
+<select id="seq" aria-label="Combo P1"></select><button id="play">Chạy thử</button>
+<label><input id="tuned" type="checkbox" checked> Nhịp từng bước</label><label>Nhịp (tick) <input id="tempo" type="number" min="1" max="120" value="12"></label>
+<label><input type="checkbox" id="setup"> Đặt lại trước khi chạy</label><label><input type="checkbox" id="loop"> Lặp lại</label>
+<button id="pause">Tạm dừng</button><button id="stop">Dừng</button><button id="refill">Đặt lại vị trí · đầy HP và nộ</button>
+<output id="pattern"></output><output id="previous"></output><output id="steps"></output><progress id="progress" value="0" max="1" style="width:100%"></progress><output id="score">Chạy từ vị trí hiện tại. P2 tiến tới để nhận đòn.</output>
+</section>
+<p>P1: A/D di chuyển, W/S lên/xuống, J/K đánh, L đỡ, U hóa thú. I kết hợp P+K. P2 dùng mũi tên và Numpad 1/2/3/0 hoặc Y/H/O/P để đấm, đá, đỡ, hóa thú. Numpad 4 kết hợp P+K.</p>
+<p>F1: hitbox và state. F2: log HP, hit và guard. Xem README để biết các phím tổ hợp.</p>
+<p>J = P · K = K · U = B · L = G · Q hoặc J+K+U = ACP / Beast Drive khi đã hóa thú. Khi nhìn sang phải, S → D là vuốt xuống tới và S → A là vuốt xuống lùi. Đi qua phím chéo khi vuốt. Dấu + là nhấn cùng lúc.</p>
+<aside id="moves"><article></article><article></article></aside>
+<pre id="health-trace" hidden></pre>
+<script type="module">
+try { await import('/main.js?v=lab4'); }
+catch(error){
+ console.error(error);
+ const notice=document.getElementById('notice');
+ notice.hidden=false;
+ notice.textContent='Không tải được mã game. '+error.message;
+ const retry=document.createElement('button');
+ retry.textContent='Tải lại';retry.onclick=()=>location.reload();
+ notice.style.pointerEvents='auto';notice.append(retry);
+}
+</script></body></html>

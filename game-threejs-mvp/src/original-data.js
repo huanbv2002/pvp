@@ -1,3 +1,5 @@
+import {throwDamage,forcedThrow} from './throws.js';
+import {samplePose} from './pose.js';
 // Readers for the formats documented in formats/act_ani.rs and converter/okt.rs.
 const u16=(b,p)=>b.getUint16(p,true), i16=(b,p)=>b.getInt16(p,true), u32=(b,p)=>b.getUint32(p,true);
 const SIZES=[2, 2, 2, 2, 4, 4, 2, 6, 4, 6, 6, 2, 4, 4, 4, 4, 4, 4, 2, 2, 4, 6, 2, 4, 6, 4, 4, 2, 2, 6, 4, 4, 4, 6, 4, 4, 2, 8, 4, 6, 4, 4, 2, 6, 2, 2, 2, 4];
@@ -22,6 +24,11 @@ export class FighterData {
     this.entries=u32(this.ani,4);this.endEntries=u32(this.ani,12);
   }
   param(i){return i16(this.ani,0x24+2*i);}
+  group(chr,index){
+    const b=this.ani,g=u32(b,8),first=u32(b,g),n=Math.floor((first-g)/4);
+    if(chr<0||chr>=n||index<0||index>=16)return 0;
+    return i16(b,u32(b,g+4*chr)+2*index);
+  }
   spheres(form,kind=2){
     const b=this.ani,p=u32(b,32),k=kind+Number(form),n=u16(b,p+2*k),off=u32(b,p+8+4*k);
     return Array.from({length:n},(_,i)=>({group:b.getUint8(off+4*i),node:b.getUint8(off+4*i+1),radius:i16(b,off+4*i+2)}));
@@ -35,14 +42,14 @@ export class FighterData {
       if(id<0||id>=u32(b,4))continue;
       const p=u32(b,8+4*id);
       if(p&&p+8<=b.byteLength){
-        const keys=[],roots=[],durations=[],yaws=[];let t=0;
+        const keys=[],roots=[],durations=[],yaws=[],offsets=[];let t=0;
         for(let q=p+4;q+4<=b.byteLength&&keys.length<256;q+=4){
           const d=u16(b,q+2),pose=p+u16(b,q);
-          keys.push(t);durations.push(d);yaws.push(pose+8<=b.byteLength?i16(b,pose):0);
+          offsets.push(pose);keys.push(t);durations.push(d);yaws.push(pose+8<=b.byteLength?i16(b,pose):0);
           roots.push(pose+8<=b.byteLength?[i16(b,pose+2),i16(b,pose+4),i16(b,pose+6)]:[0,0,0]);
           t+=d;if(!d)break;
         }
-        return {name:prefix+'_'+String(id).padStart(3,'0'),keys,roots,durations,yaws,duration:t/60};
+        return {source:b,offsets,name:prefix+'_'+String(id).padStart(3,'0'),keys,roots,durations,yaws,duration:t/60};
       }
     }
     return null;
@@ -81,15 +88,14 @@ export class MoveVM {
   get key(){return this.clock?.key??-1;}
   get ended(){return !!this.clock&&this.clock.next===0&&this.clock.left<=0;}
   get live(){return this.attackState===0&&this.level>0&&this.spheres.length>0;}
-  root(){
-    if(!this.clip)return [0,0,0];
-    const k=Math.max(0,this.key),{roots}=this.clip;
-    const a=roots[Math.max(0,k-1)]||[0,0,0],b=roots[k]||a;
-    const t=this.clock?.duration?Math.min(1,Math.max(0,1-this.clock.left/this.clock.duration)):1;
-    return a.map((v,i)=>v+(b[i]-v)*t);
+  root(){return this.poseRoot||[0,0,0];}
+  bakeRoot(f){
+    if(f){f.yawBase=(((f.yawBase+(this.poseYaw||0)+0x800)&0xfff)-0x800);
+      f.y+=f.rootY||0;f.rootY=0;f.rootWorld=[0,0];}
+    this.poseRoot=[0,0,0];this.poseYaw=0;this.animYaw=0;
   }
-  startClip(clip){
-    this.clip=clip;this.elapsed=0;
+  startClip(clip,f){
+    this.bakeRoot(f);this.clip=clip;this.elapsed=0;
     if(!clip){this.clock=null;return;}
     const d=clip.durations;
     this.clock={key:1,left:(d[0]||0)*16,duration:(d[0]||0)*16,next:(d[1]||0)*16,total:(d[0]||0)*16};
@@ -100,12 +106,12 @@ export class MoveVM {
       c.key++;c.duration=c.next;c.left+=c.next;
       c.next=(this.clip.durations[c.key]||0)*16;
     }
-    if(c.left>0)c.left=Math.max(0,c.left-16);
-    const k=Math.min(c.key,this.clip.keys.length-1),a=this.clip.keys[Math.max(0,k-1)]||0,b=this.clip.keys[k]||a;
+    samplePose(this);
+    const k=Math.min(c.key,this.clip.keys.length-1);
+    const a=this.clip.keys[Math.max(0,k-1)]||0,b=this.clip.keys[k]||a;
     const t=c.duration?Math.max(0,Math.min(1,1-c.left/c.duration)):1;
     this.elapsed=(a+(b-a)*t)/60;
-    const ya=this.clip.yaws[Math.max(0,k-1)]||0,yb=this.clip.yaws[k]||0;
-    this.animYaw=(ya+(yb-ya)*t)*(this.mirror?-1:1);
+    if(c.left>0)c.left=Math.max(0,c.left-16);
   }
   step(context={}){
     this.events=[];
@@ -124,7 +130,8 @@ export class MoveVM {
       this.pc=next;
       if(op===0){
         if(sub===7)break;
-        if(sub===0||sub===2||sub>8){if(this.ret>=0){this.pc=this.ret;this.ret=-1;continue;}this.done=true;break;}
+        if(sub===0){this.pc=p;break;}
+        if(sub===2||sub>8){if(this.ret>=0){this.pc=this.ret;continue;}this.done=true;break;}
         if(sub>=3&&sub<=6){
           const take=[this.res===0,this.res!==0,this.res>=0,this.res<0][sub-3];
           if(take&&this.ret>=0){this.pc=this.ret;this.ret=-1;}
@@ -154,7 +161,7 @@ export class MoveVM {
         if((sub&15)===0){
           if(arg===-1){this.animCycle??=0;arg=this.animCycle++%u32(this.data.own,4);}
           if(arg<0){this.fail('Invalid animation '+arg);break;}
-          this.startClip(this.data.clip(arg));
+          this.startClip(this.data.clip(arg),context.fighter);
           if(!this.clip){this.fail('Missing ACT '+arg);break;}
         }else if((sub&15)===1){
           const nextMove=arg===-1?this.nextMove:arg;
@@ -171,7 +178,7 @@ export class MoveVM {
             context.commands.chainMoves[context.commands.chainMoves.length-1]=arg;
         }
         else if((sub&15)===5){
-          this.startClip(context.otherData?.clip(arg));
+          this.startClip(context.otherData?.clip(arg),context.fighter);
           if(!this.clip){this.fail('Missing opponent ACT '+arg);break;}
         }
       }else if(op===6){
@@ -184,13 +191,24 @@ export class MoveVM {
         const gate=(sub>>4)&3;if((gate===1&&this.form)||(gate===2&&!this.form))continue;
         const f=context.fighter,o=context.opponent,k=sub&15,v=i16(b,p+4),trig=f?.trig;
         if(!f){this.note(op,sub,p);continue;}
-        if(k===0)f.x=arg/300;
-        else if(k===1)f.x+=f.facing*(arg*trig.sin(0x400)-v*trig.cos(0x400))/65536/300;
-        else if(k===2&&o){f.x=o.x+arg/300;f.y=o.y;}
-        else if(k===4){if(-arg/300>f.y)f.y=Math.max(0,-arg/300);}
+        const hip=f.hipPosition||[f.x*300,-f.y*300,-(f.z||0)*300];
+        const s16=v=>(v<<16)>>16,put=(x,z)=>{f.x=x/300;f.z=-z/300;};
+        const x=f.x*300,z=-(f.z||0)*300;
+        if(k===0)put(s16(arg),s16(v));
+        else if(k===1)put(s16(x+((arg*trig.cos(f.yawBase)-v*trig.sin(f.yawBase))>>16)),
+          s16(z+((arg*trig.sin(f.yawBase)+v*trig.cos(f.yawBase))>>16)));
+        else if(k===2&&o){put(o.x*300+arg,-(o.z||0)*300+v);f.y=o.y;}
+        else if(k===3){f.pelvisLock=[...hip];put(hip[0],hip[2]);f.y=-(hip[1]-v)/300;}
+        else if(k===4){if(arg < -f.y*300)f.y=-arg/300;}
         else if(k===5)f.y=-arg/300;
-        else if(k===8&&trig)f.x+=f.facing*Math.trunc(v*trig.cos(arg)/4096)/300;
-        else this.note(op,sub,p);
+        else if(k===6){
+          const e=this.flags[6],hx=context.ring?.hx||0,hz=context.ring?.hz||0;
+          if(e&1)f.x=(hx-arg)/300;else if(e&2)f.x=(arg-hx)/300;
+          else if(e&4)f.z=-(hz-arg)/300;else if(e&8)f.z=-(arg-hz)/300;
+        }else if(k===7)put(hip[0],hip[2]);
+        else if(k===8){
+          const a=arg+f.yaw;put(x+Math.trunc(v*trig.cos(a)/4096),z+Math.trunc(v*trig.sin(a)/4096));
+        }else this.note(op,sub,p);
       }else if(op===8||op===9){
         const gate=(sub>>4)&3;if((gate===1&&this.form)||(gate===2&&!this.form))continue;
         const k=sub&15,m=this.motion;
@@ -201,14 +219,17 @@ export class MoveVM {
           else if(k===1)f.yawBase=wrap(f.yawBase+arg);
           else if(k===2&&o)f.yawBase=wrap(o.yaw+arg);
           else if(k===3)f.turn=wrap(f.opponentAngle+arg);
-          else if(k===4)f.turn=wrap((f.motion.knockAngle||0)+0x800+arg);
-          else if(k===5)f.turn=wrap((f.x<0?0x400:-0x400)-f.yaw+arg);
+          else if(k===4)f.turn=wrap((f.motion.knockAngle||0)-(f.yaw-0x800)+arg);
+          else if(k===5)f.turn=wrap((f.centreAngle||0)+arg);
           else if(k===6){
             let a=0;const v=this.flags[6];
             for(const [bit,angle] of [[16,-0x400],[32,0x400],[64,0],[128,-0x800],[1,-0x400],[2,0x400],[4,0],[8,-0x800]])if(v&bit)a=angle;
             f.turn=wrap(a-(f.yaw-f.turn)+arg);
           }else if(k===7){if(!(this.flags[2]&0x100000))f.turn=wrap(f.turn+Math.max(-arg,Math.min(arg,f.opponentAngle)));}
-          else if(k===10)f.turn=wrap(f.turn+arg);
+          else if(k===9){
+            if(f.hipPosition){f.x=f.hipPosition[0]/300;f.z=-f.hipPosition[2]/300;}
+            f.turn=wrap((f.motion.knockAngle||0)-(f.yaw-0x800)+arg);
+          }else if(k===10)f.turn=wrap(f.turn+arg);
           else this.note(op,sub,p);
         }
         else{
@@ -218,7 +239,7 @@ export class MoveVM {
           else if(k===2){m.vertical=arg;m.gravity=v;}
           else if(k===3)m.decay=arg;
           else if(k===4){m.sideAngle=0;m.sideSpeed=v?Math.trunc((Math.min(arg,context.distance||0)<<7)/v):0;}
-          else if(k===5){m.sideAngle=arg;m.sideSpeed=v;}
+          else if(k===5){m.sideAngle=((context.fighter?.centreAngle||0)+arg);m.sideSpeed=v;}
           else if(k===6)m.sideAngle=arg;
           else if(k===7)m.gravity=arg;
           else if(k===8)m.sideSpeed+=arg;
@@ -237,7 +258,7 @@ export class MoveVM {
       }else if(op===0x10){
         const gate=(sub>>4)&3;if((gate===1&&this.form)||(gate===2&&!this.form))continue;
         this.spheres=[];const st=bytes[p+2]<<24>>24,act=bytes[p+3]<<24>>24;
-        this.startup=st;this.active=act;this.recovery=(sub&15)?-1:0;this.attackState=st===0?0:-1;
+        this.startup=st;this.active=act;this.bc=(sub&15)?-1:0;this.recovery=this.bc;this.attackState=st===0?0:-1;
       }else if(op===0x0d){
         const gate=(sub>>4)&3;if((gate===1&&this.form)||(gate===2&&!this.form))continue;
         const map=this.data.map(this.form,this.mirror),node=map[bytes[p+2]]??bytes[p+2];
@@ -264,41 +285,46 @@ export class MoveVM {
       else if(op===0x0c){
         const c=this.clock;
         if(!c){this.note(op,sub,p);continue;}
-        const blend=n=>{const v=Math.max(1,n)*16;c.total+=v-c.left;c.duration=v;c.left=v;};
-        if(sub===0)blend(arg);
+        const blend=n=>{const v=n<2?16:n*16;c.duration=v;c.left=v;};
+        if(sub===0){c.total+=(arg<2?16:arg*16)-c.left;blend(arg);}
         else if(sub===1&&arg>=0&&arg+1<this.clip.durations.length){
-          c.key=arg+1;c.next=this.clip.durations[arg]*16;c.duration=c.next;c.left+=c.next;
-          c.next=this.clip.durations[c.key]*16;
+          c.key=arg+1;c.duration=c.next;
+          if(c.next){c.left+=c.next;c.next=this.clip.durations[c.key]*16;}else c.left=0;
         }else if(sub===2)blend(context.blockDuration||1);
-        else if(sub===3)c.next+=arg*16;
+        else if(sub===3){c.next+=arg*16;c.total+=arg*16;}
         else if(sub===4)blend(Math.min(15,Math.trunc((context.knock||0)/512)+arg));
         else if(sub===5)c.next+=(context.hitStun||0)*16;
         else if(sub===6)c.next+=(context.blockDuration||1)*16;
         else if(sub===7){c.left+=arg*16;c.duration+=arg*16;c.total+=arg*16;}
       }
-      else if(op===0x1b||op===0x1c){this.note(op,sub,p);}
+      else if(op===0x1b){this.events.push({shake:sub===0?Math.trunc((context.fighter?.data.param(2)||0)/16):sub===1?context.fighter?.data.param(2):0});}
+      else if(op===0x1c){
+        const f=context.fighter;
+        if(f){this.bakeRoot(f);f.root=[0,0,0];}
+      }
       else if(op>=0x16&&op<=0x18){this.note(op,sub,p);}
+      else if(op===0x19){throwDamage(context.fighter,context.opponent,sub,arg);}
+      else if(op===0x20){if(context.commands)forcedThrow(context.commands,arg);}
       else if(op===0x1f){
-        const k=sub&15,m=context.fighter?.motion;
-        if(!m){this.note(op,sub,p);continue;}
-        if(k===0)m.knock=Math.trunc(m.knock*arg/128);
-        else if(k===1)m.knockAngle=arg;
-        else if(k===2)m.knockAngle=arg+0x800;
-        else if(k===3){m.drag=arg;m.knock+=Math.abs(this.motion.sideSpeed);this.motion.sideSpeed=0;}
+        const f=context.fighter,k=sub&15,t=sub&0x40?context.opponent:f,sg=v=>(v<<16)>>16;
+        if(!f||((sub>>4&3)===1&&t?.beast)||((sub>>4&3)===2&&!t?.beast))continue;
+        const m=f.motion;
+        if(k===0)m.knock=sg((m.knock*arg)>>7);
+        else if(k===1)m.knockAngle=sg(f.yaw+arg);
+        else if(k===2)m.knockAngle=sg(f.yaw+(f.centreAngle||0)+arg);
+        else if(k===3){m.drag=arg;m.knock=sg(m.knock+Math.abs(this.motion.sideSpeed));this.motion.sideSpeed=0;}
         else if(k===4)m.drag=arg;
-        else this.note(op,sub,p);
+        else if(k===5)m.knock=sg(((f.centreDistance||0)*arg)>>7);
+        else if(k===6&&arg!==0)m.knock=sg(Math.trunc(((f.centreDistance||0)*128)/arg));
       }
       else if(op===0x24){
-        const target=sub&0x40?context.opponentVM:this;
-        const f=sub&0x40?context.opponent:context.fighter;
-        const gate=(sub>>4)&3;
-        if((gate===1&&f?.beast)||(gate===2&&!f?.beast))continue;
+        const target=sub&0x40?context.opponent:context.fighter,gate=(sub>>4)&3;
+        if((gate===1&&target?.beast)||(gate===2&&!target?.beast))continue;
         this.res=0;
-        if(target&&f&&f.y<=0x280/300&&(target.flags[2]&0x1000000)){
+        if(target&&target.hipY>=-0x280&&(target.vm.flags[2]&0x1000000)){
           if((sub&15)===1)this.res=1;
-          else if((sub&15)===0)this.res=Number(!!context.ring?.walls?.some((v,i)=>v&&(target.flags[6]&(1<<i))));
+          else if((sub&15)===0)this.res=Number(!!context.ring?.wallState?.hp.some((v,i)=>v!==0&&(target.vm.flags[6]&(1<<i))));
         }
-        this.note(op,sub,p); // Wall detection currently projects onto X only.
       }
       else if(op===0x29){
         const random=context.random;
@@ -308,7 +334,11 @@ export class MoveVM {
       }
       else if(op===0x2a){this.done=true;break;}
       else if(op===0x2d){
-        this.formFlags=0;this.form=false;this.events.push({form:false,resetGauge:true});
+        this.formFlags=0;this.form=false;this.flags[6]&=~0x8000;
+        if(context.commands){context.commands.generic=null;context.commands.attack=null;
+          context.commands.chainMoves=[];context.commands.chainWait=[];context.commands.chainPos=0;context.commands.chainSel=-1;
+          for(const slot of [...context.commands.slots,...context.commands.chainSlots])slot.fill(0);}
+        this.events.push({form:false,resetGauge:true});
       }
       else if(op===0x2f){
         const k=sub&15;
@@ -344,29 +374,33 @@ export class MoveVM {
         const gate=(sub>>4)&3;
         if((gate===1&&this.form)||(gate===2&&!this.form)||(sub&0x80))continue;
         const mask=u16(b,p+2),mode=sub&15,c=sub&0x40?context.opponentPad:context;
+        const commands=sub&0x40?context.opponent?.commands:context.commands;
         if(mode>=1&&mode<=5)this.res=(c?.[['held','pressed','recent','long','dbl'][mode-1]]||0)&mask;
-        else if(mode===6&&context.commands){
-          context.commands.chainMoves=[];context.commands.chainWait=[];context.commands.chainPos=0;context.commands.chainSel=-1;
-        }else if(mode===7&&context.commands){
-          context.commands.generic=null;for(const slot of context.commands.slots)slot.fill(0);
-        }else if(mode===8&&context.commands)context.commands.attack=null;
+        else if(mode===6&&commands){
+          commands.chainMoves=[];commands.chainWait=[];commands.chainPos=0;commands.chainSel=-1;
+          for(const slot of commands.chainSlots)slot.fill(0);
+        }else if(mode===7&&commands){
+          commands.generic=null;for(const slot of commands.slots)slot.fill(0);
+        }else if(mode===8&&commands)commands.attack=null;
       }else if(op===0x22){
         const gate=(sub>>4)&3;if((gate===1&&this.form)||(gate===2&&!this.form))continue;
         const c=sub&0x40?context.opponentState:context.fighter;
-        const value=[-(c?.y||0)*300,c?.vertical??c?.vm?.motion.vertical??0,c?.move??c?.vm?.move??this.move,
-          c?.clipId??0,c?.round??0,c?.stage??0,c?.sideSpeed??c?.vm?.motion.sideSpeed??0,Number(c?.vm?.mirror??this.mirror),c?.stunRaw??((c?.vm?.timersRaw?.[2])||0)][sub&15];
+        const target=(sub&0x40)?context.opponent:context.fighter;
+        const value=[-(target?.y||0)*300,target?.vm.motion.vertical||0,target?.vm.move??this.move,
+          target?.vm.clip?.name?Number(target.vm.clip.name.split('_')[1]):0,context.round||0,context.stage||0,
+          target?.vm.motion.sideSpeed||0,Number(target?.vm.mirror??this.mirror),(target?.vm.timersRaw?.[2])||0][sub&15];
         if(value!=null)this.res=(sub&15)===7?value:Math.trunc(value)-arg;
       }else if(op===0x2c){
         const t=sub&0x40?context.opponentVM:this;if(!t)continue;
         const atk=(t.flags[1]|0)<0;
         const v=[atk&&t.startup!==0,atk&&t.startup===0&&t.active!==0,
-          atk&&t.recovery>0,!(t.flags[1]&0x800)&&!!(t.flags[1]&0x08030000)][sub&15];
+          atk&&t.bc>0,!(t.flags[1]&0x800)&&!!(t.flags[1]&0x08030000)][sub&15];
         if(v!=null)this.res=Number(v);
       }else if([0x0b,0x15,0x1a].includes(op)){
         // Rust dispatch treats these as no-ops.
       }else if(op===0x11||op===0x28){
         const f=context.fighter;
-        const angle=f?.opponentAngle||0,limit=sub===0?(this.flags[2]&0x40?arg:0x400):arg;
+        const angle=((Math.trunc((f?.opponentAngle||0)+(this.poseYaw||0)+0x800)&0xfff)-0x800),limit=sub===0?(this.flags[2]&0x40?arg:0x400):arg;
         const arm=sub!==0||(op===0x11?Math.abs(angle)<limit:Math.abs(angle)>limit);
         if(arm){
           this.registers.turnFrames=sub? signed : Math.trunc((((limit*(0xb40b40b5|0))/4294967296)+limit)/128)-(limit>>31);
@@ -374,19 +408,44 @@ export class MoveVM {
           if(op===0x28)this.flags[2]|=0x8000000;else this.flags[2]&=~0x8000000;
           if(this.registers.turnFrames)this.flags[2]|=0x20000;else this.flags[2]&=~0x20000;
         }
-        this.note(op,sub,p);
       }else if(op===0x23){
         this.trail??=[-1,-1,-1,-1];const k=sub&15;
         if(k<4)this.trail[k]=bytes[p+2]<<24>>24;
         else if(k===4)this.trail=Array.from(bytes.slice(p+2,p+6),v=>v<<24>>24);
-        this.note(op,sub,p);
-      }else if([0x1d,0x1e,0x25,0x2b,0x2e].includes(op)){
+      }else if(op===0x1d){
+        const gate=(sub>>4)&3;
+        if((gate===1&&this.form)||(gate===2&&!this.form))continue;
+        this.nodeScale??=new Map();
+        const n=arg&65535,v=i16(b,p+4)/128,k=sub&15;
+        this.nodeScale.set(n,k===0?[v,v,v]:k===1?[v,1,v]:k===2?[v,1,1]:k===3?[1,v,1]:k===4?[1,1,v]:[1,1,1]);
+      }else if(op===0x1e){
+        const h=this.handHide??=[0,0,1,1],v=u16(b,p+2);
+        let k=({11:0,14:1,15:2,16:3})[sub];
+        if(this.mirror&&k!=null)k=[1,0,3,2][k];
+        if(sub===0x80)h.fill(v);else if(k!=null)h[k]=v;
+      }else if(op===0x25){
+        if((sub&15)===2){
+          const idx=bytes[p+2]-19;
+          this.swing??=new Map();
+          if(idx>=0){
+            const sw=this.swing.get(idx)||{ang:0};
+            sw.rise=bytes[p+3]<<24>>24;sw.hold=bytes[p+4];sw.fall=bytes[p+5]<<24>>24;
+            sw.target=(Math.trunc(i16(b,p+6)*4096/360)<<16)>>16;
+            this.swing.set(idx,sw);
+          }
+        }
+      }else if([0x2b,0x2e].includes(op)){
         this.note(op,sub,p);
       }else{this.note(op,sub,p);this.fail('Unsupported opcode 0x'+op.toString(16).padStart(2,'0')+'.'+sub.toString(16).padStart(2,'0')+' @'+p.toString(16));break;}
     }
     this.timers(context);this.advanceClip();
   }
   timers(context={}){
+    if(this.swing)for(const sw of this.swing.values()){
+      if(sw.rise>0){sw.ang=(sw.ang+Math.trunc((sw.target-sw.ang)/sw.rise))<<16>>16;sw.rise--;}
+      else if(sw.hold>0)sw.hold--;
+      else if(sw.fall>0){sw.ang=(sw.ang-Math.trunc(sw.ang/sw.fall))<<16>>16;sw.fall--;}
+    }
     this.flags[6]&=~0x800;
     if(this.startup>0&&--this.startup===0){this.attackState=0;this.flags[6]|=0x800;}
     if(this.active>0&&--this.active===0)this.attackState=-1;

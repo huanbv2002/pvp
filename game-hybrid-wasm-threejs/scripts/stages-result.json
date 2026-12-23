@@ -1,0 +1,509 @@
+[
+  {
+    "code": "ST0",
+    "hp": [
+      180,
+      180,
+      180,
+      180
+    ],
+    "bounds": [
+      1536,
+      1536
+    ],
+    "edges": [
+      {
+        "side": 0,
+        "hits": 4,
+        "peak": 1473,
+        "contact": true
+      },
+      {
+        "side": 1,
+        "hits": 4,
+        "peak": 1473,
+        "contact": true
+      },
+      {
+        "side": 2,
+        "hits": 4,
+        "peak": 1455,
+        "contact": true
+      },
+      {
+        "side": 3,
+        "hits": 4,
+        "peak": 1459,
+        "contact": true
+      }
+    ]
+  },
+  {
+    "code": "ST1",
+    "hp": [
+      180,
+      180,
+      180,
+      180
+    ],
+    "bounds": [
+      1536,
+      1536
+    ],
+    "edges": [
+      {
+        "side": 0,
+        "hits": 4,
+        "peak": 1473,
+        "contact": true
+      },
+      {
+        "side": 1,
+        "hits": 4,
+        "peak": 1473,
+        "contact": true
+      },
+      {
+        "side": 2,
+        "hits": 4,
+        "peak": 1455,
+        "contact": true
+      },
+      {
+        "side": 3,
+        "hits": 4,
+        "peak": 1459,
+        "contact": true
+      }
+    ]
+  },
+  {
+    "code": "ST2",
+    "hp": [
+      180,
+      180,
+      180,
+      180
+    ],
+    "bounds": [
+      1536,
+      1536
+    ],
+    "edges": [
+      {
+        "side": 0,
+        "hits": 4,
+        "peak": 1473,
+        "contact": true
+      },
+      {
+        "side": 1,
+        "hits": 4,
+        "peak": 1473,
+        "contact": true
+      },
+      {
+        "side": 2,
+        "hits": 4,
+        "peak": 1455,
+        "contact": true
+      },
+      {
+        "side": 3,
+        "hits": 4,
+        "peak": 1459,
+        "contact": true
+      }
+    ]
+  },
+  {
+    "code": "ST3",
+    "hp": [
+      180,
+      180,
+      180,
+      180
+    ],
+    "bounds": [
+      1536,
+      1536
+    ],
+    "edges": [
+      {
+        "side": 0,
+        "hits": 4,
+        "peak": 1473,
+        "contact": true
+      },
+      {
+        "side": 1,
+        "hits": 4,
+        "peak": 1473,
+        "contact": true
+      },
+      {
+        "side": 2,
+        "hits": 4,
+        "peak": 1455,
+        "contact": true
+      },
+      {
+        "side": 3,
+        "hits": 4,
+        "peak": 1459,
+        "contact": true
+      }
+    ]
+  },
+  {
+    "code": "ST4",
+    "hp": [
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "bounds": [
+      1536,
+      1536
+    ],
+    "edges": [
+      {
+        "side": 0,
+        "hits": 4,
+        "peak": 1473,
+        "contact": true
+      },
+      {
+        "side": 1,
+        "hits": 4,
+        "peak": 1473,
+        "contact": true
+      },
+      {
+        "side": 2,
+        "hits": 4,
+        "peak": 1455,
+        "contact": true
+      },
+      {
+        "side": 3,
+        "hits": 4,
+        "peak": 1459,
+        "contact": true
+      }
+    ]
+  },
+  {
+    "code": "ST5",
+    "hp": [
+      180,
+      180,
+      180,
+      180
+    ],
+    "bounds": [
+      1536,
+      1536
+    ],
+    "edges": [
+      {
+        "side": 0,
+        "hits": 4,
+        "peak": 1473,
+        "contact": true
+      },
+      {
+        "side": 1,
+        "hits": 4,
+        "peak": 1473,
+        "contact": true
+      },
+      {
+        "side": 2,
+        "hits": 4,
+        "peak": 1455,
+        "contact": true
+      },
+      {
+        "side": 3,
+        "hits": 4,
+        "peak": 1459,
+        "contact": true
+      }
+    ]
+  },
+  {
+    "code": "ST6",
+    "hp": [
+      180,
+      180,
+      180,
+      180
+    ],
+    "bounds": [
+      1536,
+      1536
+    ],
+    "edges": [
+      {
+        "side": 0,
+        "hits": 4,
+        "peak": 1473,
+        "contact": true
+      },
+      {
+        "side": 1,
+        "hits": 4,
+        "peak": 1473,
+        "contact": true
+      },
+      {
+        "side": 2,
+        "hits": 4,
+        "peak": 1455,
+        "contact": true
+      },
+      {
+        "side": 3,
+        "hits": 4,
+        "peak": 1459,
+        "contact": true
+      }
+    ]
+  },
+  {
+    "code": "ST7",
+    "hp": [
+      180,
+      180,
+      180,
+      180
+    ],
+    "bounds": [
+      1536,
+      1536
+    ],
+    "edges": [
+      {
+        "side": 0,
+        "hits": 4,
+        "peak": 1473,
+        "contact": true
+      },
+      {
+        "side": 1,
+        "hits": 4,
+        "peak": 1473,
+        "contact": true
+      },
+      {
+        "side": 2,
+        "hits": 4,
+        "peak": 1455,
+        "contact": true
+      },
+      {
+        "side": 3,
+        "hits": 4,
+        "peak": 1459,
+        "contact": true
+      }
+    ]
+  },
+  {
+    "code": "ST8",
+    "hp": [
+      180,
+      180,
+      180,
+      180
+    ],
+    "bounds": [
+      1536,
+      1536
+    ],
+    "edges": [
+      {
+        "side": 0,
+        "hits": 4,
+        "peak": 1473,
+        "contact": true
+      },
+      {
+        "side": 1,
+        "hits": 4,
+        "peak": 1473,
+        "contact": true
+      },
+      {
+        "side": 2,
+        "hits": 4,
+        "peak": 1455,
+        "contact": true
+      },
+      {
+        "side": 3,
+        "hits": 4,
+        "peak": 1459,
+        "contact": true
+      }
+    ]
+  },
+  {
+    "code": "ST9",
+    "hp": [
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "bounds": [
+      1344,
+      1728
+    ],
+    "edges": [
+      {
+        "side": 0,
+        "hits": 4,
+        "peak": 1281,
+        "contact": true
+      },
+      {
+        "side": 1,
+        "hits": 4,
+        "peak": 1281,
+        "contact": true
+      },
+      {
+        "side": 2,
+        "hits": 4,
+        "peak": 1647,
+        "contact": true
+      },
+      {
+        "side": 3,
+        "hits": 4,
+        "peak": 1652,
+        "contact": true
+      }
+    ]
+  },
+  {
+    "code": "STA",
+    "hp": [
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "bounds": [
+      1344,
+      1728
+    ],
+    "edges": [
+      {
+        "side": 0,
+        "hits": 4,
+        "peak": 1281,
+        "contact": true
+      },
+      {
+        "side": 1,
+        "hits": 4,
+        "peak": 1281,
+        "contact": true
+      },
+      {
+        "side": 2,
+        "hits": 4,
+        "peak": 1647,
+        "contact": true
+      },
+      {
+        "side": 3,
+        "hits": 4,
+        "peak": 1652,
+        "contact": true
+      }
+    ]
+  },
+  {
+    "code": "STB",
+    "hp": [
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "bounds": [
+      1536,
+      1536
+    ],
+    "edges": [
+      {
+        "side": 0,
+        "hits": 4,
+        "peak": 1473,
+        "contact": true
+      },
+      {
+        "side": 1,
+        "hits": 4,
+        "peak": 1473,
+        "contact": true
+      },
+      {
+        "side": 2,
+        "hits": 4,
+        "peak": 1455,
+        "contact": true
+      },
+      {
+        "side": 3,
+        "hits": 4,
+        "peak": 1459,
+        "contact": true
+      }
+    ]
+  },
+  {
+    "code": "STC",
+    "hp": [
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "bounds": [
+      6144,
+      1024
+    ],
+    "edges": [
+      {
+        "side": 0,
+        "hits": 4,
+        "peak": 6081,
+        "contact": true
+      },
+      {
+        "side": 1,
+        "hits": 4,
+        "peak": 6081,
+        "contact": true
+      },
+      {
+        "side": 2,
+        "hits": 4,
+        "peak": 943,
+        "contact": true
+      },
+      {
+        "side": 3,
+        "hits": 4,
+        "peak": 948,
+        "contact": true
+      }
+    ]
+  }
+]
