@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web Fighter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header><div><small>GAME LAB</small><h1>Web Fighter</h1></div><span>Prototype 0.1</span></header>
+    <section class="arena" aria-label="Sân đấu">
+      <div class="hud">
+        <div><strong>Người chơi 1</strong><div class="track"><i id="hp1"></i></div></div>
+        <b id="timer">60</b>
+        <div class="right"><strong id="p2name">CPU</strong><div class="track"><i id="hp2"></i></div></div>
+      </div>
+      <canvas id="game" width="960" height="540"></canvas>
+      <div id="notice" role="status"></div>
+    </section>
+    <nav>
+      <label>Chế độ <select id="mode"><option value="cpu">Đấu với máy</option><option value="local">Hai người</option></select></label>
+      <button id="pause">Tạm dừng</button><button id="restart">Chơi lại</button>
+    </nav>
+    <aside><strong>Điều khiển</strong><p>P1 · A/D di chuyển · W nhảy · J đánh · K đá</p><p>P2 · ←/→ di chuyển · ↑ nhảy · , đánh · . đá</p></aside>
+  </main>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

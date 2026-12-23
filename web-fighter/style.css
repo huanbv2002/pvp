@@ -1,0 +1,23 @@
+* { box-sizing: border-box; }
+body { margin: 0; color: #e9edf5; background: #101522; font: 16px system-ui, sans-serif; }
+main { width: min(960px, 96vw); margin: 24px auto; }
+header, nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+header { margin-bottom: 14px; }
+small { color: #65d8d0; letter-spacing: .2em; }
+h1 { margin: 0; font-size: 30px; }
+header span, aside { color: #aebbd0; }
+.arena { position: relative; overflow: hidden; border: 1px solid #33425a; border-radius: 12px; background: #192638; }
+canvas { display: block; width: 100%; aspect-ratio: 16 / 9; }
+.hud { position: absolute; inset: 14px 18px auto; display: grid; grid-template-columns: 1fr 54px 1fr; gap: 12px; align-items: start; pointer-events: none; text-shadow: 0 1px 4px #101522; }
+.right { text-align: right; }
+.track { height: 13px; margin-top: 5px; background: #26354b; border: 1px solid #71839e; border-radius: 4px; overflow: hidden; }
+.track i { display: block; height: 100%; width: 100%; background: #54ddd0; }
+.right i { margin-left: auto; background: #ff8b72; }
+#timer { text-align: center; font-size: 28px; }
+#notice { position: absolute; top: 40%; width: 100%; text-align: center; font-weight: 800; font-size: clamp(20px, 5vw, 48px); text-shadow: 0 2px 8px #101522; pointer-events: none; }
+nav { justify-content: flex-start; flex-wrap: wrap; margin: 16px 0; }
+button, select { color: inherit; background: #23314a; border: 1px solid #405373; border-radius: 7px; padding: 9px 12px; font: inherit; }
+button { cursor: pointer; }
+button:hover { background: #334562; }
+aside { background: #192235; padding: 14px 18px; border-radius: 10px; }
+aside p { margin: 5px 0; }

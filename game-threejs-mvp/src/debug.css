@@ -1,0 +1,12 @@
+#debugText {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  margin: 0;
+  padding: 10px;
+  background: #111d;
+  color: #fff;
+  font: 12px/1.4 monospace;
+  pointer-events: none;
+}

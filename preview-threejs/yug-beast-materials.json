@@ -1,0 +1,673 @@
+[
+  {
+    "node": "YUG_1P_beast",
+    "mesh": "YUG_1P_beast",
+    "meshIndex": 0,
+    "primitive": 0,
+    "materialIndex": 0,
+    "material": "tp009_cl7801",
+    "alphaMode": "MASK",
+    "transparent": false,
+    "opacity": 1,
+    "alphaTest": 0.5,
+    "map": 0,
+    "blending": "NormalBlending (glTF default)",
+    "vertexColors": false,
+    "doubleSided": false,
+    "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "positionCount": 336,
+    "bounds": [
+      [
+        -0.14333333333333334,
+        0.18333333333333335,
+        -0.21000000000000002
+      ],
+      [
+        0.14333333333333334,
+        1.6300000000000001,
+        0.25333333333333335
+      ]
+    ],
+    "attributes": [
+      "POSITION",
+      "NORMAL",
+      "TEXCOORD_0",
+      "JOINTS_0",
+      "WEIGHTS_0"
+    ]
+  },
+  {
+    "node": "YUG_1P_beast",
+    "mesh": "YUG_1P_beast",
+    "meshIndex": 0,
+    "primitive": 1,
+    "materialIndex": 1,
+    "material": "tp00a_cl7bc1",
+    "alphaMode": "MASK",
+    "transparent": false,
+    "opacity": 1,
+    "alphaTest": 0.5,
+    "map": 1,
+    "blending": "NormalBlending (glTF default)",
+    "vertexColors": false,
+    "doubleSided": false,
+    "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "positionCount": 14,
+    "bounds": [
+      [
+        -0.07,
+        1.51,
+        0.04666666666666667
+      ],
+      [
+        0.07,
+        1.55,
+        0.14333333333333334
+      ]
+    ],
+    "attributes": [
+      "POSITION",
+      "NORMAL",
+      "TEXCOORD_0",
+      "JOINTS_0",
+      "WEIGHTS_0"
+    ]
+  },
+  {
+    "node": "YUG_1P_beast",
+    "mesh": "YUG_1P_beast",
+    "meshIndex": 0,
+    "primitive": 2,
+    "materialIndex": 2,
+    "material": "tp009_cl7841",
+    "alphaMode": "MASK",
+    "transparent": false,
+    "opacity": 1,
+    "alphaTest": 0.5,
+    "map": 2,
+    "blending": "NormalBlending (glTF default)",
+    "vertexColors": false,
+    "doubleSided": false,
+    "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "positionCount": 39,
+    "bounds": [
+      [
+        -0.06333333333333334,
+        1.4300000000000002,
+        0.09000000000000001
+      ],
+      [
+        0.06333333333333334,
+        1.4666666666666668,
+        0.22666666666666668
+      ]
+    ],
+    "attributes": [
+      "POSITION",
+      "NORMAL",
+      "TEXCOORD_0",
+      "JOINTS_0",
+      "WEIGHTS_0"
+    ]
+  },
+  {
+    "node": "YUG_1P_beast",
+    "mesh": "YUG_1P_beast",
+    "meshIndex": 0,
+    "primitive": 3,
+    "materialIndex": 3,
+    "material": "flat",
+    "alphaMode": "OPAQUE",
+    "transparent": false,
+    "opacity": 1,
+    "alphaTest": 0,
+    "map": null,
+    "blending": "NormalBlending (glTF default)",
+    "vertexColors": true,
+    "doubleSided": false,
+    "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "positionCount": 140,
+    "bounds": [
+      [
+        -0.29333333333333333,
+        0.8266666666666668,
+        -0.2966666666666667
+      ],
+      [
+        0.29333333333333333,
+        1.4766666666666668,
+        0.2066666666666667
+      ]
+    ],
+    "attributes": [
+      "POSITION",
+      "NORMAL",
+      "COLOR_0",
+      "JOINTS_0",
+      "WEIGHTS_0"
+    ]
+  },
+  {
+    "node": "YUG_1P_beast",
+    "mesh": "YUG_1P_beast",
+    "meshIndex": 0,
+    "primitive": 4,
+    "materialIndex": 4,
+    "material": "tp009_cl78c1",
+    "alphaMode": "MASK",
+    "transparent": false,
+    "opacity": 1,
+    "alphaTest": 0.5,
+    "map": 3,
+    "blending": "NormalBlending (glTF default)",
+    "vertexColors": false,
+    "doubleSided": false,
+    "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "positionCount": 128,
+    "bounds": [
+      [
+        -0.31333333333333335,
+        1.1333333333333333,
+        -0.18666666666666668
+      ],
+      [
+        0.31333333333333335,
+        1.49,
+        0.15333333333333335
+      ]
+    ],
+    "attributes": [
+      "POSITION",
+      "NORMAL",
+      "TEXCOORD_0",
+      "JOINTS_0",
+      "WEIGHTS_0"
+    ]
+  },
+  {
+    "node": "YUG_1P_beast",
+    "mesh": "YUG_1P_beast",
+    "meshIndex": 0,
+    "primitive": 5,
+    "materialIndex": 5,
+    "material": "tp009_cl7901",
+    "alphaMode": "MASK",
+    "transparent": false,
+    "opacity": 1,
+    "alphaTest": 0.5,
+    "map": 4,
+    "blending": "NormalBlending (glTF default)",
+    "vertexColors": false,
+    "doubleSided": false,
+    "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "positionCount": 42,
+    "bounds": [
+      [
+        -0.17333333333333334,
+        1.08,
+        -0.2966666666666667
+      ],
+      [
+        0.17333333333333334,
+        1.5,
+        -0.043333333333333335
+      ]
+    ],
+    "attributes": [
+      "POSITION",
+      "NORMAL",
+      "TEXCOORD_0",
+      "JOINTS_0",
+      "WEIGHTS_0"
+    ]
+  },
+  {
+    "node": "YUG_1P_beast",
+    "mesh": "YUG_1P_beast",
+    "meshIndex": 0,
+    "primitive": 6,
+    "materialIndex": 6,
+    "material": "tp009_cl7881",
+    "alphaMode": "MASK",
+    "transparent": false,
+    "opacity": 1,
+    "alphaTest": 0.5,
+    "map": 5,
+    "blending": "NormalBlending (glTF default)",
+    "vertexColors": false,
+    "doubleSided": false,
+    "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "positionCount": 44,
+    "bounds": [
+      [
+        -0.24666666666666667,
+        1.1866666666666668,
+        -0.16
+      ],
+      [
+        0.24666666666666667,
+        1.4133333333333333,
+        0.18000000000000002
+      ]
+    ],
+    "attributes": [
+      "POSITION",
+      "NORMAL",
+      "TEXCOORD_0",
+      "JOINTS_0",
+      "WEIGHTS_0"
+    ]
+  },
+  {
+    "node": "YUG_1P_beast",
+    "mesh": "YUG_1P_beast",
+    "meshIndex": 0,
+    "primitive": 7,
+    "materialIndex": 7,
+    "material": "tp009_cl7941",
+    "alphaMode": "MASK",
+    "transparent": false,
+    "opacity": 1,
+    "alphaTest": 0.5,
+    "map": 6,
+    "blending": "NormalBlending (glTF default)",
+    "vertexColors": false,
+    "doubleSided": false,
+    "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "positionCount": 109,
+    "bounds": [
+      [
+        -0.21333333333333335,
+        0.7300000000000001,
+        -0.11
+      ],
+      [
+        0.21333333333333335,
+        1.08,
+        0.13
+      ]
+    ],
+    "attributes": [
+      "POSITION",
+      "NORMAL",
+      "TEXCOORD_0",
+      "JOINTS_0",
+      "WEIGHTS_0"
+    ]
+  },
+  {
+    "node": "YUG_1P_beast",
+    "mesh": "YUG_1P_beast",
+    "meshIndex": 0,
+    "primitive": 8,
+    "materialIndex": 8,
+    "material": "tp00a_cl79c1",
+    "alphaMode": "MASK",
+    "transparent": false,
+    "opacity": 1,
+    "alphaTest": 0.5,
+    "map": 7,
+    "blending": "NormalBlending (glTF default)",
+    "vertexColors": false,
+    "doubleSided": false,
+    "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "positionCount": 92,
+    "bounds": [
+      [
+        -0.2366666666666667,
+        0.6066666666666667,
+        -0.13333333333333333
+      ],
+      [
+        0.2366666666666667,
+        0.8866666666666667,
+        0.13
+      ]
+    ],
+    "attributes": [
+      "POSITION",
+      "NORMAL",
+      "TEXCOORD_0",
+      "JOINTS_0",
+      "WEIGHTS_0"
+    ]
+  },
+  {
+    "node": "YUG_1P_beast",
+    "mesh": "YUG_1P_beast",
+    "meshIndex": 0,
+    "primitive": 9,
+    "materialIndex": 9,
+    "material": "tp00a_cl7801",
+    "alphaMode": "MASK",
+    "transparent": false,
+    "opacity": 1,
+    "alphaTest": 0.5,
+    "map": 8,
+    "blending": "NormalBlending (glTF default)",
+    "vertexColors": false,
+    "doubleSided": false,
+    "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "positionCount": 248,
+    "bounds": [
+      [
+        -0.2066666666666667,
+        -0.0,
+        -0.12333333333333334
+      ],
+      [
+        0.2066666666666667,
+        0.6366666666666667,
+        0.12666666666666668
+      ]
+    ],
+    "attributes": [
+      "POSITION",
+      "NORMAL",
+      "TEXCOORD_0",
+      "JOINTS_0",
+      "WEIGHTS_0"
+    ]
+  },
+  {
+    "node": "YUG_1P_beast",
+    "mesh": "YUG_1P_beast",
+    "meshIndex": 0,
+    "primitive": 10,
+    "materialIndex": 10,
+    "material": "tp00a_cl7981",
+    "alphaMode": "MASK",
+    "transparent": false,
+    "opacity": 1,
+    "alphaTest": 0.5,
+    "map": 9,
+    "blending": "NormalBlending (glTF default)",
+    "vertexColors": false,
+    "doubleSided": false,
+    "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "positionCount": 168,
+    "bounds": [
+      [
+        -0.19333333333333336,
+        -0.01,
+        -0.02666666666666667
+      ],
+      [
+        0.19333333333333336,
+        0.14,
+        0.24666666666666667
+      ]
+    ],
+    "attributes": [
+      "POSITION",
+      "NORMAL",
+      "TEXCOORD_0",
+      "JOINTS_0",
+      "WEIGHTS_0"
+    ]
+  },
+  {
+    "node": "YUG_1P_beast",
+    "mesh": "YUG_1P_beast",
+    "meshIndex": 0,
+    "primitive": 11,
+    "materialIndex": 11,
+    "material": "tp00a_cl7a01",
+    "alphaMode": "MASK",
+    "transparent": false,
+    "opacity": 1,
+    "alphaTest": 0.5,
+    "map": 10,
+    "blending": "NormalBlending (glTF default)",
+    "vertexColors": false,
+    "doubleSided": false,
+    "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "positionCount": 344,
+    "bounds": [
+      [
+        -0.3466666666666667,
+        0.8600000000000001,
+        -0.16
+      ],
+      [
+        0.3466666666666667,
+        1.3766666666666667,
+        0.06666666666666667
+      ]
+    ],
+    "attributes": [
+      "POSITION",
+      "NORMAL",
+      "TEXCOORD_0",
+      "JOINTS_0",
+      "WEIGHTS_0"
+    ]
+  },
+  {
+    "node": "YUG_1P_beast",
+    "mesh": "YUG_1P_beast",
+    "meshIndex": 0,
+    "primitive": 12,
+    "materialIndex": 12,
+    "material": "tp00a_cl7a41",
+    "alphaMode": "MASK",
+    "transparent": false,
+    "opacity": 1,
+    "alphaTest": 0.5,
+    "map": 11,
+    "blending": "NormalBlending (glTF default)",
+    "vertexColors": false,
+    "doubleSided": false,
+    "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "positionCount": 160,
+    "bounds": [
+      [
+        -0.30000000000000004,
+        0.6433333333333334,
+        -0.1366666666666667
+      ],
+      [
+        0.30000000000000004,
+        0.8566666666666667,
+        0.05
+      ]
+    ],
+    "attributes": [
+      "POSITION",
+      "NORMAL",
+      "TEXCOORD_0",
+      "JOINTS_0",
+      "WEIGHTS_0"
+    ]
+  },
+  {
+    "node": "YUG_1P_beast_alt_hands",
+    "mesh": "YUG_1P_beast_alt_hands",
+    "meshIndex": 1,
+    "primitive": 0,
+    "materialIndex": 12,
+    "material": "tp00a_cl7a41",
+    "alphaMode": "MASK",
+    "transparent": false,
+    "opacity": 1,
+    "alphaTest": 0.5,
+    "map": 11,
+    "blending": "NormalBlending (glTF default)",
+    "vertexColors": false,
+    "doubleSided": false,
+    "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "positionCount": 172,
+    "bounds": [
+      [
+        -0.33333333333333337,
+        0.62,
+        -0.16
+      ],
+      [
+        0.33333333333333337,
+        0.8600000000000001,
+        0.07
+      ]
+    ],
+    "attributes": [
+      "POSITION",
+      "NORMAL",
+      "TEXCOORD_0",
+      "JOINTS_0",
+      "WEIGHTS_0"
+    ]
+  },
+  {
+    "node": "YUG_1P_beast_alt_hands",
+    "mesh": "YUG_1P_beast_alt_hands",
+    "meshIndex": 1,
+    "primitive": 1,
+    "materialIndex": 3,
+    "material": "flat",
+    "alphaMode": "OPAQUE",
+    "transparent": false,
+    "opacity": 1,
+    "alphaTest": 0,
+    "map": null,
+    "blending": "NormalBlending (glTF default)",
+    "vertexColors": true,
+    "doubleSided": false,
+    "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "positionCount": 24,
+    "bounds": [
+      [
+        -0.29333333333333333,
+        0.8566666666666667,
+        -0.09666666666666668
+      ],
+      [
+        0.29333333333333333,
+        0.8933333333333334,
+        0.006666666666666667
+      ]
+    ],
+    "attributes": [
+      "POSITION",
+      "NORMAL",
+      "COLOR_0",
+      "JOINTS_0",
+      "WEIGHTS_0"
+    ]
+  },
+  {
+    "node": "YUG_1P_beast_shadow_proxy",
+    "mesh": "YUG_1P_beast_shadow_proxy",
+    "meshIndex": 2,
+    "primitive": 0,
+    "materialIndex": 13,
+    "material": "shadow_proxy",
+    "alphaMode": "BLEND",
+    "transparent": true,
+    "opacity": 0.9,
+    "alphaTest": 0,
+    "map": null,
+    "blending": "NormalBlending (glTF default)",
+    "vertexColors": false,
+    "doubleSided": true,
+    "baseColorFactor": [
+      0.42,
+      0.46,
+      0.56,
+      0.9
+    ],
+    "positionCount": 308,
+    "bounds": [
+      [
+        -0.32666666666666666,
+        -0.006666666666666667,
+        -0.30333333333333334
+      ],
+      [
+        0.32666666666666666,
+        1.6366666666666667,
+        0.26
+      ]
+    ],
+    "attributes": [
+      "POSITION",
+      "NORMAL",
+      "JOINTS_0",
+      "WEIGHTS_0"
+    ]
+  }
+]

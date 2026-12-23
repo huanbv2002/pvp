@@ -1,0 +1,514 @@
+{
+  "notes": "Move IDs from move_decision; first reachable opcode 05/0 is an ACT ID. Multiple candidates require visual review. Own ACT is tried before CMN.ACT.",
+  "fighters": {
+    "YUG": {
+      "human": {
+        "clip_count": 245,
+        "moves": {
+          "idle": {
+            "move": 1,
+            "candidates": [
+              {
+                "act_id": 0,
+                "clip": "anim_000"
+              },
+              {
+                "act_id": 15,
+                "clip": "anim_015"
+              }
+            ]
+          },
+          "forward": {
+            "move": 2,
+            "candidates": [
+              {
+                "act_id": 1,
+                "clip": "anim_001"
+              }
+            ]
+          },
+          "back": {
+            "move": 3,
+            "candidates": [
+              {
+                "act_id": 2,
+                "clip": "anim_002"
+              },
+              {
+                "act_id": 8,
+                "clip": "cmn_008"
+              }
+            ]
+          },
+          "jump": {
+            "move": 19,
+            "candidates": [
+              {
+                "act_id": 48,
+                "clip": "cmn_048"
+              }
+            ]
+          },
+          "punch": {
+            "move": 144,
+            "candidates": [
+              {
+                "act_id": 144,
+                "clip": "anim_144"
+              }
+            ]
+          },
+          "kick": {
+            "move": 160,
+            "candidates": [
+              {
+                "act_id": 160,
+                "clip": "anim_160"
+              }
+            ]
+          },
+          "guard": {
+            "move": 57,
+            "candidates": [
+              {
+                "act_id": 33,
+                "clip": "cmn_033"
+              }
+            ]
+          },
+          "hit": {
+            "move": 64,
+            "candidates": [
+              {
+                "act_id": 64,
+                "clip": "cmn_064"
+              },
+              {
+                "act_id": 65,
+                "clip": "cmn_065"
+              },
+              {
+                "act_id": 66,
+                "clip": "cmn_066"
+              }
+            ]
+          },
+          "knockdown": {
+            "move": 107,
+            "candidates": [
+              {
+                "act_id": 107,
+                "clip": "cmn_107"
+              }
+            ]
+          },
+          "ko": {
+            "move": 91,
+            "candidates": [
+              {
+                "act_id": 91,
+                "clip": "cmn_091"
+              }
+            ]
+          },
+          "transform": {
+            "move": 190,
+            "candidates": [
+              {
+                "act_id": 26,
+                "clip": "anim_026"
+              },
+              {
+                "act_id": 59,
+                "clip": "cmn_059"
+              }
+            ]
+          }
+        }
+      },
+      "beast": {
+        "clip_count": 245,
+        "moves": {
+          "idle": {
+            "move": 1,
+            "candidates": [
+              {
+                "act_id": 15,
+                "clip": "anim_015"
+              },
+              {
+                "act_id": 200,
+                "clip": "anim_200"
+              }
+            ]
+          },
+          "forward": {
+            "move": 2,
+            "candidates": [
+              {
+                "act_id": 201,
+                "clip": "anim_201"
+              }
+            ]
+          },
+          "back": {
+            "move": 3,
+            "candidates": [
+              {
+                "act_id": 8,
+                "clip": "cmn_008"
+              },
+              {
+                "act_id": 202,
+                "clip": "anim_202"
+              }
+            ]
+          },
+          "jump": {
+            "move": 19,
+            "candidates": [
+              {
+                "act_id": 48,
+                "clip": "cmn_048"
+              }
+            ]
+          },
+          "punch": {
+            "move": 144,
+            "candidates": [
+              {
+                "act_id": 144,
+                "clip": "anim_144"
+              }
+            ]
+          },
+          "kick": {
+            "move": 160,
+            "candidates": [
+              {
+                "act_id": 160,
+                "clip": "anim_160"
+              }
+            ]
+          },
+          "guard": {
+            "move": 57,
+            "candidates": [
+              {
+                "act_id": 33,
+                "clip": "cmn_033"
+              }
+            ]
+          },
+          "hit": {
+            "move": 64,
+            "candidates": [
+              {
+                "act_id": 64,
+                "clip": "cmn_064"
+              },
+              {
+                "act_id": 65,
+                "clip": "cmn_065"
+              },
+              {
+                "act_id": 66,
+                "clip": "cmn_066"
+              }
+            ]
+          },
+          "knockdown": {
+            "move": 107,
+            "candidates": [
+              {
+                "act_id": 107,
+                "clip": "cmn_107"
+              }
+            ]
+          },
+          "ko": {
+            "move": 91,
+            "candidates": [
+              {
+                "act_id": 91,
+                "clip": "cmn_091"
+              }
+            ]
+          },
+          "transform": {
+            "move": 190,
+            "candidates": [
+              {
+                "act_id": 26,
+                "clip": "anim_026"
+              },
+              {
+                "act_id": 59,
+                "clip": "cmn_059"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "ALI": {
+      "human": {
+        "clip_count": 245,
+        "moves": {
+          "idle": {
+            "move": 1,
+            "candidates": [
+              {
+                "act_id": 0,
+                "clip": "anim_000"
+              },
+              {
+                "act_id": 15,
+                "clip": "cmn_015"
+              }
+            ]
+          },
+          "forward": {
+            "move": 2,
+            "candidates": [
+              {
+                "act_id": 1,
+                "clip": "anim_001"
+              }
+            ]
+          },
+          "back": {
+            "move": 3,
+            "candidates": [
+              {
+                "act_id": 2,
+                "clip": "anim_002"
+              },
+              {
+                "act_id": 8,
+                "clip": "cmn_008"
+              }
+            ]
+          },
+          "jump": {
+            "move": 19,
+            "candidates": [
+              {
+                "act_id": 48,
+                "clip": "cmn_048"
+              }
+            ]
+          },
+          "punch": {
+            "move": 144,
+            "candidates": [
+              {
+                "act_id": 144,
+                "clip": "anim_144"
+              }
+            ]
+          },
+          "kick": {
+            "move": 160,
+            "candidates": [
+              {
+                "act_id": 160,
+                "clip": "anim_160"
+              }
+            ]
+          },
+          "guard": {
+            "move": 57,
+            "candidates": [
+              {
+                "act_id": 33,
+                "clip": "cmn_033"
+              }
+            ]
+          },
+          "hit": {
+            "move": 64,
+            "candidates": [
+              {
+                "act_id": 64,
+                "clip": "cmn_064"
+              },
+              {
+                "act_id": 65,
+                "clip": "cmn_065"
+              },
+              {
+                "act_id": 66,
+                "clip": "cmn_066"
+              }
+            ]
+          },
+          "knockdown": {
+            "move": 107,
+            "candidates": [
+              {
+                "act_id": 107,
+                "clip": "cmn_107"
+              }
+            ]
+          },
+          "ko": {
+            "move": 91,
+            "candidates": [
+              {
+                "act_id": 91,
+                "clip": "cmn_091"
+              }
+            ]
+          },
+          "transform": {
+            "move": 190,
+            "candidates": [
+              {
+                "act_id": 26,
+                "clip": "anim_026"
+              },
+              {
+                "act_id": 59,
+                "clip": "cmn_059"
+              }
+            ]
+          }
+        }
+      },
+      "beast": {
+        "clip_count": 245,
+        "moves": {
+          "idle": {
+            "move": 1,
+            "candidates": [
+              {
+                "act_id": 15,
+                "clip": "cmn_015"
+              },
+              {
+                "act_id": 200,
+                "clip": "anim_200"
+              }
+            ]
+          },
+          "forward": {
+            "move": 2,
+            "candidates": [
+              {
+                "act_id": 201,
+                "clip": "anim_201"
+              }
+            ]
+          },
+          "back": {
+            "move": 3,
+            "candidates": [
+              {
+                "act_id": 8,
+                "clip": "cmn_008"
+              },
+              {
+                "act_id": 202,
+                "clip": "anim_202"
+              }
+            ]
+          },
+          "jump": {
+            "move": 19,
+            "candidates": [
+              {
+                "act_id": 48,
+                "clip": "cmn_048"
+              }
+            ]
+          },
+          "punch": {
+            "move": 144,
+            "candidates": [
+              {
+                "act_id": 144,
+                "clip": "anim_144"
+              }
+            ]
+          },
+          "kick": {
+            "move": 160,
+            "candidates": [
+              {
+                "act_id": 160,
+                "clip": "anim_160"
+              }
+            ]
+          },
+          "guard": {
+            "move": 57,
+            "candidates": [
+              {
+                "act_id": 33,
+                "clip": "cmn_033"
+              }
+            ]
+          },
+          "hit": {
+            "move": 64,
+            "candidates": [
+              {
+                "act_id": 64,
+                "clip": "cmn_064"
+              },
+              {
+                "act_id": 65,
+                "clip": "cmn_065"
+              },
+              {
+                "act_id": 66,
+                "clip": "cmn_066"
+              }
+            ]
+          },
+          "knockdown": {
+            "move": 107,
+            "candidates": [
+              {
+                "act_id": 107,
+                "clip": "cmn_107"
+              }
+            ]
+          },
+          "ko": {
+            "move": 91,
+            "candidates": [
+              {
+                "act_id": 91,
+                "clip": "cmn_091"
+              }
+            ]
+          },
+          "transform": {
+            "move": 190,
+            "candidates": [
+              {
+                "act_id": 26,
+                "clip": "anim_026"
+              },
+              {
+                "act_id": 59,
+                "clip": "cmn_059"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "stage_exists": true,
+  "audio_files": [
+    "audio/music/BR2_MC01_ch0.xa",
+    "audio/music/BR2_MC02_ch0.xa",
+    "audio/music/BR2_MC03_ch0.xa",
+    "audio/music/BR2_MC04_ch0.xa",
+    "audio/music/BR2_MC05_ch0.xa",
+    "audio/music/BR2_MC06_ch0.xa"
+  ]
+}

@@ -1,0 +1,44 @@
+# Local toolchains, builds and generated files
+.rust-tools/
+**/target/
+**/dist/
+**/node_modules/
+**/__pycache__/
+*.pyc
+*.log
+*.exe
+*.dll
+*.pdb
+*.wasm
+*.rlib
+*.o
+*.lib
+*.so
+*.a
+*.zip
+*.7z
+# Original game media and extracted data
+/export-br2-eu/
+/tools/br2-disc/
+/tools/psxpackager/
+/bloody-roar-2-web/web/
+/game-threejs-mvp/original-hud/
+*.bin
+*.cue
+*.iso
+*.chd
+*.pbp
+*.xa
+*.ani
+*.act
+*.dat
+*.snd
+*.glb
+*.gltf
+*.tim
+*.okbr
+*.okbs
+*.br2r
+# Markdown stays local
+*.[mM][dD]
+/game-threejs-mvp/browser-smoke.png

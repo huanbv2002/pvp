@@ -1,0 +1,30 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #101722; color: #e6edf7; font: 15px system-ui,sans-serif; }
+header { display: flex; align-items: baseline; gap: 20px; padding: 12px 20px; border-bottom: 1px solid #334357; }
+h1 { margin: 0; font-size: 22px; }
+header span, #status { color: #a8bad0; }
+main { display: grid; grid-template-columns: minmax(0,1fr) 330px; height: calc(100dvh - 57px); }
+#viewport { min-height: 400px; overflow: hidden; position: relative; background: #182538; }
+canvas { display: block; width: 100%; height: 100%; }
+aside { overflow: auto; padding: 16px; border-left: 1px solid #334357; }
+label { display: grid; gap: 6px; margin-bottom: 12px; }
+label.inline { display: flex; align-items: center; }
+select, button { color: inherit; background: #213047; border: 1px solid #415572; border-radius: 6px; padding: 8px; font: inherit; }
+select { width: 100%; }
+button { cursor: pointer; }
+button:hover { background: #334967; }
+.row { display: flex; gap: 8px; margin-bottom: 12px; }
+hr { border: 0; border-top: 1px solid #334357; margin: 15px 0; }
+input[type=range] { width: 100%; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 12px ui-monospace,monospace; max-height: 230px; overflow: auto; background: #151f2e; padding: 8px; }
+a { color: #8fc6ff; }
+.mesh-row { border-top: 1px solid #34455c; padding: 9px 0; }
+.mesh-row label { margin: 0 0 4px; }
+.mesh-row small { display: block; color: #a8bad0; overflow-wrap: anywhere; margin: 4px 0; }
+.mesh-row select { padding: 4px; font-size: 13px; }
+summary { cursor: pointer; font-weight: 600; }
+@media (max-width: 760px) {
+  main { display: block; height: auto; }
+  #viewport { height: 58vh; min-height: 280px; }
+  aside { border-left: 0; }
+}

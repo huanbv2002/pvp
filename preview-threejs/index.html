@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BR2 Asset Preview</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    {"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}
+  </script>
+  <script>
+    window.previewMessages = [];
+    window.previewLog = function(level, message) {
+      const line = '[' + level + '] ' + message;
+      window.previewMessages.push(line);
+      const el = document.getElementById('log');
+      if (el) { el.textContent = window.previewMessages.join('\n'); el.scrollTop = el.scrollHeight; }
+    };
+    for (const level of ['warn','error']) {
+      const original = console[level].bind(console);
+      console[level] = (...args) => { original(...args); previewLog(level, args.map(String).join(' ')); };
+    }
+    window.addEventListener('error', e => previewLog('error', e.message || 'Resource failed to load'));
+    window.addEventListener('unhandledrejection', e => previewLog('error', String(e.reason)));
+  </script>
+</head>
+<body>
+  <header><h1>BR2 Asset Preview</h1><span>Three.js · EU experimental</span></header>
+  <main>
+    <section id="viewport" aria-label="Khung nhìn 3D"></section>
+    <aside>
+      <label>Nhân vật <select id="character"></select></label>
+      <label>Sân đấu <select id="stage"></select></label>
+      <div class="row"><button id="fitModel">Nhìn nhân vật</button><button id="fitStage">Nhìn sân</button></div>
+      <button id="yugoBeast">Mở Yugo beast</button>
+      <label class="inline"><input id="showStage" type="checkbox" checked> Hiện sân</label>
+      <label class="inline"><input id="bones" type="checkbox"> Hiện xương</label>
+      <hr>
+      <label>Animation <select id="animation" size="9"></select></label>
+      <div class="row"><button id="play">Tạm dừng</button><button id="reset">Về đầu</button></div>
+      <label>Thời gian <input id="seek" type="range" min="0" max="1" step="0.001" value="0"></label>
+      <label>Tốc độ <select id="speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+      <p id="status" role="status">Đang tải manifest…</p>
+      <details open>
+        <summary>Mesh và vật liệu</summary>
+        <p>Ẩn shadow proxy để xem mô hình sạch. Các thay đổi chỉ áp dụng trong preview.</p>
+        <div class="row"><button id="hideProxy">Ẩn shadow proxy</button><button id="restoreMesh">Khôi phục</button></div>
+        <label>Ngưỡng alphaTest thử <input id="alphaCutoff" type="range" min="0" max="1" step="0.01" value="0.5"></label>
+        <div id="meshControls"></div>
+      </details>
+      <p><a href="./yug-beast-materials.json">Báo cáo vật liệu Yugo beast</a></p>
+      <details open><summary>Chẩn đoán</summary><pre id="log"></pre></details>
+    </aside>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

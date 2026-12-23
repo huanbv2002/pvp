@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BR2 · Đấu thử 1v1</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/src/debug.css">
+  <script type="importmap">{"imports":{"three":"/vendor/three.module.js","three/addons/":"/vendor/addons/"}}</script>
+</head>
+<body>
+  <main id="game">
+    <div id="view"></div>
+    <canvas id="originalHud" aria-label="Thông tin trận đấu"></canvas>
+    <div id="notice" role="status">Đang tải sân và nhân vật…</div>
+  </main>
+  <footer>
+    <section id="end" hidden><strong id="result"></strong> <button id="rematch">Đấu lại</button></section>
+    <div class="buttons"><button id="mode">Chế độ · AI</button><button id="reset">Reset trận</button><button id="mute">Âm thanh · Bật</button></div>
+    <p>P1 · A/D di chuyển · W nhảy · J đấm · K đá · L đỡ · U hóa thú</p>
+    <p>P2 · ←/→ di chuyển · ↑ nhảy · Num 1/2/3 hoặc U/I/O đấm/đá/đỡ · P hóa thú</p>
+    <p>Chế độ 2P dùng Shift + U để P1 hóa thú khi P2 dùng U đấm.</p>
+    <small id="metrics">60 Hz · đang tải</small>
+  </footer>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
